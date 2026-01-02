@@ -1,11 +1,13 @@
-print('Personal Task Manager')
 tasks = []
 
 while True:
+    print('Personal Task Manager')
+
     print(f'\n\n1. Add Task')
     print('2. View Task')
     print('3. Update Task Status')   
-    print(f'4. Exit\n')
+    print('4. Delete Task ')
+    print(f'5. Exit\n')
 
     choice = int(input('Enter a number to select your choice: '))
     if choice ==1:
@@ -24,29 +26,49 @@ while True:
         print(f'Task added sucessfuly\n\n')
     elif choice ==2:
         if not tasks:
-            print('\nNo task available')
+            print('\nNo task available\n')
         else:
             count = 1
             for task in tasks:
-                print(f'{count}. {task['title']} | {task['description']} | Priority: {task['priority']} | Status: {task['status']}')
+                print(f'\n{count}. {task['title']} | {task['description']} | Priority: {task['priority']} | Status: {task['status']}')
                 count +=1
     elif choice ==3:
         if not tasks:
-            print('\nNo task available')
+            print('\nNo task available\n')
         else:
             count = 1
             for task in tasks:
-                print(f'{count}. {task['title']} | {task['description']} | Priority: {task['priority']} | Status: {task['status']}')
+                print(f'\n{count}. {task['title']} | {task['description']} | Priority: {task['priority']} | Status: {task['status']}')
                 count +=1
-        update = int(input('Enter the task number to update status: '))
-        if update < 1 or update > len(tasks):
-            print('\nInvalid task number')
-        else:
-            tasks[update - 1]['status'] = 'Completed'
-            print('Task marked as complete')
-
-
+            update = int(input('Enter the task number to update status: '))
+            if update < 1 or update > len(tasks):
+                print('\nInvalid task number\n')
+            else:
+                tasks[update - 1]['status'] = 'Completed'
+                print('Task marked as complete')
+    
     elif choice ==4:
+        if not tasks:
+            print('\nNo task available\n')
+            
+        else:
+            count = 1
+            for task in tasks:
+                    print(f'\n{count}. {task['title']} | {task['description']} | Priority: {task['priority']} | Status: {task['status']}')
+                    count +=1
+            del_ = int(input('Enter the task number to delete it: '))
+            if del_ < 1 or del_ > len(tasks):
+                print('\nInvalid task number\n')
+            else:
+                index = del_ -1
+                tasks.pop(index)
+                print('\nSuccessfully deleted Task\n')
+
+
+
+
+
+    elif choice ==5:
         print(f'\nThank you for using our service\n')
         break
 
