@@ -1,0 +1,14 @@
+[
+    {
+        "title": "typing",
+        "description": "Upgrade my typing skills",
+        "priority": "Medium",
+        "status": "Pending"
+    },
+    {
+        "title": "Maths",
+        "description": "Practice some maths problems to sharpen my brains",
+        "priority": "Medium",
+        "status": "Pending"
+    }
+]

@@ -1,4 +1,16 @@
-tasks = []
+import json
+FILE_NAME = 'tasks.json'
+def load_tasks():
+    try:
+        with open(FILE_NAME, 'r') as file:
+            return json.load(file)
+    except FileNotFoundError:
+        return []
+def save_tasks(tasks):
+    with open(FILE_NAME, 'w') as file:
+        json.dump(tasks,file, indent=4)
+    
+tasks = load_tasks()
 
 while True:
     print('Personal Task Manager')
@@ -23,6 +35,7 @@ while True:
             }
         
         tasks.append(data)
+        save_tasks(tasks)
         print(f'Task added sucessfuly\n\n')
     elif choice ==2:
         if not tasks:
@@ -45,6 +58,7 @@ while True:
                 print('\nInvalid task number\n')
             else:
                 tasks[update - 1]['status'] = 'Completed'
+                save_tasks(tasks)
                 print('Task marked as complete')
     
     elif choice ==4:
@@ -62,6 +76,7 @@ while True:
             else:
                 index = del_ -1
                 tasks.pop(index)
+                save_tasks(tasks)
                 print('\nSuccessfully deleted Task\n')
 
 
