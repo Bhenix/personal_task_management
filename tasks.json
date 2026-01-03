@@ -9,6 +9,24 @@
         "title": "Maths",
         "description": "Practice some maths problems to sharpen my brains",
         "priority": "Medium",
+        "status": "Completed"
+    },
+    {
+        "title": "Homework",
+        "description": "Math",
+        "priority": "High",
+        "status": "Completed"
+    },
+    {
+        "title": "Shopping",
+        "description": "Groceries",
+        "priority": "Medium",
         "status": "Pending"
+    },
+    {
+        "title": "Laundry",
+        "description": "Wash clothes",
+        "priority": "Low",
+        "status": "Completed"
     }
 ]
